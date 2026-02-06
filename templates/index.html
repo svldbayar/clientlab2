@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Ажилтны мэдээлэл</title>
+</head>
+<body>
+
+<h2>Ажилтны мэдээлэл</h2>
+
+<form method="POST">
+    <input type="text" name="name" placeholder="Ажилтны нэр" required>
+    <select name="branch">
+        {% for b in branches %}
+        <option value="{{ b[0] }}">{{ b[1] }}</option>
+        {% endfor %}
+    </select>
+    <button type="submit">Нэмэх</button>
+</form>
+
+<hr>
+
+<table border="1">
+<tr>
+    <th>ID</th>
+    <th>Нэр</th>
+    <th>Салбар</th>
+    <th>Action</th>
+</tr>
+
+{% for e in employees %}
+<tr>
+    <td>{{ e[0] }}</td>
+    <td>{{ e[1] }}</td>
+    <td>{{ e[2] }}</td>
+    <td>
+        <a href="/edit/{{ e[0] }}">Edit</a>
+        <a href="/delete/{{ e[0] }}">Устгах</a>
+    </td>
+</tr>
+{% endfor %}
+
+</table>
+
+</body>
+</html>
